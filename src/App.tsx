@@ -13,14 +13,14 @@ export function App() {
 
   useEffect(() => {
     let unsubscribe: (() => void) | undefined;
-    OBR.initialize().then(() => {
+    OBR.onReady(() => {
       unsubscribe = OBR.broadcast.onMessage(CHANNEL, (event) => {
         const roll = event.data as Roll;
         if (!roll?.id || seen.current.has(roll.id)) return;
         seen.current.add(roll.id);
         play(roll);
       });
-    }).catch(() => undefined);
+    });
     return () => unsubscribe?.();
   }, []);
 

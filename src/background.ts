@@ -1,3 +1,3 @@
 import OBR from "@owlbear-rodeo/sdk";
 
-OBR.initialize();
+OBR.onReady(() => undefined);
