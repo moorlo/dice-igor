@@ -1,0 +1,16 @@
+{
+  "name": "Roll20",
+  "version": "0.1.0",
+  "manifest_version": 1,
+  "author": "Roll20 Community",
+  "description": "A cinematic, physics-inspired D20 roller for Owlbear Rodeo.",
+  "icon": "./icon.svg",
+  "action": {
+    "title": "Roll20",
+    "icon": "./icon.svg",
+    "popover": "./",
+    "width": 390,
+    "height": 650
+  },
+  "background_url": "./background.html"
+}
