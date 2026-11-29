@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "manifest_version": 1,
   "author": "Roll20 Community",
-  "description": "A cinematic, physics-inspired D20 roller for Owlbear Rodeo.",
+  "description": "A cinematic D20 or percentile dice roller for Owlbear Rodeo.",
   "icon": "./icon.svg",
   "action": {
     "title": "Roll20",
