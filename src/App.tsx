@@ -3,7 +3,7 @@ import OBR from "@owlbear-rodeo/sdk";
 import { DiceScene } from "./DiceScene";
 import { makeRoll, Roll } from "./roll";
 
-const CHANNEL = "com.roll20.d20/roll";
+const METADATA_KEY = "com.roll20.d20/last-roll";
 
 export function App() {
   const [result, setResult] = useState(20);
@@ -14,8 +14,8 @@ export function App() {
   useEffect(() => {
     let unsubscribe: (() => void) | undefined;
     OBR.onReady(() => {
-      unsubscribe = OBR.broadcast.onMessage(CHANNEL, (event) => {
-        const roll = event.data as Roll;
+      unsubscribe = OBR.room.onMetadataChange((metadata) => {
+        const roll = metadata[METADATA_KEY] as Roll | undefined;
         if (!roll?.id || seen.current.has(roll.id)) return;
         seen.current.add(roll.id);
         play(roll);
@@ -34,7 +34,7 @@ export function App() {
     const next = makeRoll();
     seen.current.add(next.id);
     play(next);
-    try { await OBR.broadcast.sendMessage(CHANNEL, next); } catch { /* standalone preview */ }
+    try { await OBR.room.setMetadata({ [METADATA_KEY]: next }); } catch { /* standalone preview */ }
   }
 
   const critical = !rolling && result === 20 ? "NATURAL 20!" : !rolling && result === 1 ? "NATURAL 1" : null;
